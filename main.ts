@@ -13,9 +13,11 @@
 import { BPS, runBars, type BarsState, type OrderInput } from './vendor/makefun-bars.ts';
 
 const CORE = ['NVDAX', 'TSLAX'];
-const TARGET_BPS = 4_800n; // per symbol share of equity
+// v2: per-symbol target raised to 49% (weightRoom still clips at the 50% cap), so ~98% of equity
+// rides the two high-beta names; the brake tightened to 5% so a bad session costs at most ~5-6%.
+const TARGET_BPS = 4_900n; // per symbol share of equity
 const TRANCHES = 14n;
-const BRAKE_BPS = 600n; // 6% drawdown from peak equity
+const BRAKE_BPS = 500n; // 5% drawdown from peak equity
 const COOLDOWN = 90; // bars in cash after a brake
 const MAX_SLIP = 150; // bps vs latest close
 
